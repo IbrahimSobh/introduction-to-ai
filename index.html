@@ -1259,7 +1259,7 @@ path = agent.best_path(start)            # after learning`,
   setMode("sup");
 
   DS.quiz(document.querySelector("#whatis .quizbox"), [
-    { q: "How is machine learning related to AI?", options: ["They are unrelated fields", "Machine learning is a part of AI where systems learn patterns from data", "AI is a part of machine learning", "Machine learning means robots"], answer: 1,
+    { q: "How is machine learning related to AI?", options: ["They are two separate fields that share no methods", "Machine learning is a part of AI that learns from data", "AI is a part of machine learning that is used in robots", "Machine learning is just the older name for what we now call AI"], answer: 1,
       why: "AI is the broad field; machine learning is the part of it where systems learn from data instead of following hand-written rules." },
     { q: "A car's camera finds a person and predicts the box around them as four numbers: x, y, width and height. Predicting these numbers is…", options: ["Classification", "Regression", "Unsupervised learning", "Reinforcement learning"], answer: 1,
       why: "The box is four continuous numbers, so predicting it is regression. Naming what is inside the box (\"person\") is classification." },
@@ -1500,11 +1500,11 @@ test_error  = model.error(test)      # how well it handles NEW data`;
   showFit();
 
   DS.quiz(document.querySelector("#data .quizbox"), [
-    { q: "Why do we keep some data aside as a <b>test set</b>?", options: ["To make training faster", "To check how the model does on data it has never seen", "Because the model can only use half the data", "To store backups"], answer: 1,
+    { q: "Why do we keep some data aside as a <b>test set</b>?", options: ["To make the training run faster on small computers", "To check how the model does on data it has never seen", "To give the model extra examples when it gets stuck", "To keep a backup in case the training data is lost"], answer: 1,
       why: "The test set shows whether the model generalises to new data, which is what matters when you use it for real." },
     { q: "A model has a very low training error but a high test error. What's the problem?", options: ["Underfitting", "Overfitting", "Not enough training steps", "Nothing, it's perfect"], answer: 1,
       why: "It memorised the training data (noise included) instead of learning the general pattern, so it fails on new data." },
-    { q: "The model is <code>price = a × size + b</code>. What does training do?", options: ["Collects more house sales", "Finds the best values of a and b for the data", "Turns the line into a curve", "Shows the price of every house"], answer: 1,
+    { q: "The model is <code>price = a × size + b</code>. What does training do?", options: ["Collects more house sales to add to the data", "Finds the best values of a and b for the data", "Turns the straight line into a curve that touches every point", "Chooses which house sizes the model can use"], answer: 1,
       why: "<code>a</code> and <code>b</code> are the model's parameters. Training finds the values that make the line fit the data best; then the model can predict." },
   ]);
 })();
@@ -1703,9 +1703,9 @@ for epoch in range(1500):
   say("The weights start random, so the network guesses. Press an example to run it, or <b>Train</b> to learn.");
 
   DS.quiz(document.querySelector("#nn .quizbox"), [
-    { q: "What does a single neuron do?", options: ["Stores one training example", "Multiplies its inputs by weights, adds them up, and applies an activation function", "Searches the internet", "Chooses a random answer"], answer: 1,
+    { q: "What does a single neuron do?", options: ["Stores one training example and compares new inputs with it", "Adds up its weighted inputs, then applies an activation function", "Checks its inputs against a list of rules and picks the rule that fits best", "Passes its inputs to the next layer without changing them in any way"], answer: 1,
       why: "A neuron is a small calculation: a weighted sum of its inputs, passed through an activation function." },
-    { q: "How does a neural network learn?", options: ["By adjusting its weights to reduce the error on examples", "By adding more neurons each time it's wrong", "By memorising a list of rules a person wrote", "It doesn't learn; it's programmed"], answer: 0,
+    { q: "How does a neural network learn?", options: ["By adjusting its weights to reduce the error on examples", "By adding more neurons each time it gets an example wrong", "By memorising a list of rules a person wrote", "By asking a person to set each weight by hand"], answer: 0,
       why: "Training repeatedly nudges the weights in the direction that reduces the error (backpropagation and gradient descent)." },
     { q: "What does the \"deep\" in deep learning refer to?", options: ["Very large datasets", "Networks with many layers", "Very long training", "Hidden meanings in data"], answer: 1,
       why: "Deep learning uses neural networks with many layers stacked on top of each other." },
@@ -2026,11 +2026,11 @@ print(prompt)`, "generate.py");
   g$(".status").innerHTML = "Press <b>Generate</b> a few times. Then set temperature to 0 and compare.";
 
   DS.quiz(document.querySelector("#llm .quizbox"), [
-    { q: "What is a token?", options: ["A password for the AI", "A small piece of text, such as a word or part of a word", "One full sentence", "A single letter, always"], answer: 1,
+    { q: "What is a token?", options: ["A score that shows how good each of the model's answers is", "A small piece of text, like a word or part of one", "One full sentence, from the first word to the full stop", "Always a single letter, number or punctuation mark"], answer: 1,
       why: "LLMs read and write tokens: common chunks of text. In English a token is about 4 characters on average." },
-    { q: "What does an LLM do at each step when it writes a reply?", options: ["Looks up the answer in a database", "Predicts the next token and adds it to the text", "Copies a sentence from its training data", "Writes the whole answer at once"], answer: 1,
+    { q: "What does an LLM do at each step when it writes a reply?", options: ["Looks up the whole answer in a database", "Predicts the next token and adds it to the text", "Copies a sentence from its training data", "Writes the whole reply at once, then checks it"], answer: 1,
       why: "Generation is repeated next-token prediction: predict, pick a token, add it, and predict again." },
-    { q: "What happens when you raise the temperature?", options: ["Answers become more varied and less predictable", "The model becomes more accurate", "The answer gets longer", "The model uses more of its context window"], answer: 0,
+    { q: "What happens when you raise the temperature?", options: ["Answers become more varied and less predictable", "Answers become more accurate and contain fewer mistakes", "Answers become longer and use more of the context window", "Answers arrive faster, with the same words"], answer: 0,
       why: "Higher temperature flattens the probabilities, so less likely tokens are picked more often. Lower temperature makes output more consistent." },
   ]);
 })();
@@ -2168,11 +2168,11 @@ print(prompt)`, "generate.py");
   build();
 
   DS.quiz(document.querySelector("#prompt .quizbox"), [
-    { q: "What is <b>few-shot</b> prompting?", options: ["Asking the same question several times", "Including a few examples of inputs and the outputs you want", "Using a very short prompt", "Limiting the answer to a few words"], answer: 1,
+    { q: "What is <b>few-shot</b> prompting?", options: ["Asking the same question several times and keeping the best answer", "Including a few examples of inputs and the outputs you want", "Keeping the prompt to a few words so that it runs faster", "Limiting the model's answer to a few words or one sentence"], answer: 1,
       why: "Examples show the model the exact labels, style and format you expect." },
-    { q: "Your app's code needs to read the model's answer. What's the best thing to ask for?", options: ["A friendly paragraph", "Structured output, such as JSON with named keys", "A very long answer", "A higher temperature"], answer: 1,
+    { q: "Your app's code needs to read the model's answer. What's the best thing to ask for?", options: ["A friendly paragraph that explains the answer in detail", "Structured output, such as JSON with named keys", "A very long answer, so that no detail is left out", "A higher temperature, for more varied text"], answer: 1,
       why: "Structured output with fixed keys is easy for a program to read reliably." },
-    { q: "Which change most improves the prompt \"Write about our product\"?", options: ["Adding \"please\"", "Saying the audience, the goal, the length and the format", "Writing it in capital letters", "Asking twice"], answer: 1,
+    { q: "Which change most improves the prompt \"Write about our product\"?", options: ["Adding \"please\" at the start and \"thank you\" at the end", "Stating the audience, goal, length and format", "Writing it in capital letters so that the model pays attention", "Sending the same prompt twice and keeping the longer answer"], answer: 1,
       why: "Clear, specific instructions remove the guessing. Vague prompts get vague answers." },
   ]);
 })();
@@ -2398,11 +2398,11 @@ answer = llm(prompt)`, "rag.py");
   r$(".status").innerHTML = "Pick a question and press <b>Run RAG</b>. Then compare with <b>Ask without RAG</b>.";
 
   DS.quiz(document.querySelector("#rag .quizbox"), [
-    { q: "Why use RAG?", options: ["To make the model smaller", "To give the model up-to-date or private information it wasn't trained on", "To train a new model from scratch", "To make answers longer"], answer: 1,
+    { q: "Why use RAG?", options: ["To make the model smaller, so that it can run on a cheaper computer", "To give the model up-to-date or private information it wasn't trained on", "To train a new model from scratch on your own documents, without any code", "To make the model's answers longer, more varied and more creative"], answer: 1,
       why: "RAG retrieves relevant information from your own sources and puts it in the prompt, so the model can answer from it." },
-    { q: "What is an <b>embedding</b>?", options: ["A list of numbers that represents the meaning of a text", "A compressed copy of a document", "A type of password", "The model's final answer"], answer: 0,
+    { q: "What is an <b>embedding</b>?", options: ["A list of numbers that represents the meaning of a text", "A compressed copy of a document that takes less space", "A secret code that keeps a document safe from others", "A short summary of a text, written by the model"], answer: 0,
       why: "Embeddings turn text into vectors; texts with similar meanings get similar vectors, which is how retrieval finds relevant chunks." },
-    { q: "When a question arrives, what is the correct RAG order?", options: ["Generate, then retrieve, then augment", "Retrieve relevant chunks, add them to the prompt, then generate the answer", "Search the web, then answer", "Answer first, then search for sources"], answer: 1,
+    { q: "When a question arrives, what is the correct RAG order?", options: ["Generate an answer, then retrieve chunks, then add them to the prompt", "Retrieve chunks, add them to the prompt, then generate", "Add the whole document library to the prompt, then generate an answer", "Generate an answer first, then search for sources that agree with it"], answer: 1,
       why: "Retrieve → augment → generate: that's exactly what the name Retrieval-Augmented Generation describes." },
   ]);
 })();
@@ -2569,11 +2569,11 @@ while steps < 10:
   reset();
 
   DS.quiz(document.querySelector("#agents .quizbox"), [
-    { q: "What is an AI agent?", options: ["A chatbot with a nicer interface", "An LLM that can use tools and take actions in a loop to reach a goal", "A person who sells AI software", "A bigger language model"], answer: 1,
+    { q: "What is an AI agent?", options: ["A chatbot with a nicer design that gives one answer per question", "An LLM that can use tools and take actions in a loop to reach a goal", "A person who checks an AI app's answers before the customer sees them", "A bigger language model that was trained on much more text"], answer: 1,
       why: "Agent = LLM + harness: the model decides, and the harness gives it tools, runs them and keeps the loop going until the goal is reached." },
-    { q: "When the model makes a <b>tool call</b>, who actually runs the tool?", options: ["The model runs it inside itself", "The harness (the app's code) runs it and sends the result back to the model", "The user, by hand", "Nobody; it's simulated"], answer: 1,
+    { q: "When the model makes a <b>tool call</b>, who actually runs the tool?", options: ["The model runs it inside itself and keeps the result in its weights", "The harness (the app's code) runs it and returns the result", "The user runs it by hand and then pastes the result into the chat", "Nobody runs it; the model guesses what the result would probably be"], answer: 1,
       why: "The model only asks (tool name + arguments). The harness runs the tool and returns the result." },
-    { q: "What is the order of the agentic loop?", options: ["Answer, then think", "Think, act, observe, and repeat until done", "Act first, think never", "Observe, then stop"], answer: 1,
+    { q: "What is the order of the agentic loop?", options: ["Answer first, then think about the tools", "Think, act, observe, and repeat until done", "Act, answer, and think only if something fails", "Observe, answer, then stop after a single step"], answer: 1,
       why: "The agent reasons, takes an action with a tool, observes the result, and loops until it can give the final answer." },
   ]);
 })();
@@ -2718,11 +2718,11 @@ while steps < 10:
   say("Pick a task and press <b>Run</b>.");
 
   DS.quiz(document.querySelector("#mcp .quizbox"), [
-    { q: "What is MCP?", options: ["A new language model", "An open standard for connecting AI apps to tools and data through servers", "A way to train models faster", "A type of computer chip"], answer: 1,
+    { q: "What is MCP?", options: ["A new language model that is trained to use tools and read company data", "An open standard for connecting AI apps to tools and data", "A faster way to train models by sharing the work between many servers", "A type of computer chip that runs large language models more quickly"], answer: 1,
       why: "MCP (Model Context Protocol) defines how an AI app's client talks to servers that expose tools, resources and prompts." },
-    { q: "What is a Skill?", options: ["A packaged set of instructions (and optional files) that teaches an agent how to do a task", "A plug-in that gives internet access", "A bigger context window", "A type of fine-tuning"], answer: 0,
+    { q: "What is a Skill?", options: ["A packaged set of instructions that teaches an agent how to do a task", "A plug-in that gives an agent internet access and a list of websites to read", "A bigger context window that lets an agent read many more files at once", "A type of fine-tuning that changes the model's weights for one task"], answer: 0,
       why: "A skill is a folder with a SKILL.md file: a name, a description and instructions, plus any helpful scripts or templates." },
-    { q: "How do MCP and Skills work together?", options: ["They do the same thing", "MCP gives access to tools and data; Skills give the know-how to use them well", "Skills replace MCP", "MCP is only for images"], answer: 1,
+    { q: "How do MCP and Skills work together?", options: ["They do the same thing, so each agent should use only one of the two", "MCP gives access to tools and data; Skills give the know-how to use them well", "Skills replace MCP, because a Skill already contains every tool and key it needs", "MCP is only for images and sound; Skills are only for text and code"], answer: 1,
       why: "MCP = access (keys and logins). Skills = know-how (the team's how-to guides)." },
   ]);
 })();
@@ -2809,9 +2809,9 @@ model.evaluate(test_examples)          # always test on held-out data`, "fine_tu
   decide();
 
   DS.quiz(document.querySelector("#finetune .quizbox"), [
-    { q: "What is fine-tuning?", options: ["Writing a better prompt", "Further training a pre-trained model on your own examples", "Searching documents before answering", "Raising the temperature"], answer: 1,
+    { q: "What is fine-tuning?", options: ["Writing a better prompt and testing it on examples", "Further training a pre-trained model on your own examples", "Searching your own documents before each answer", "Changing the temperature until the answers sound right"], answer: 1,
       why: "Fine-tuning continues training on task-specific examples, which changes the model's weights." },
-    { q: "Your company's policies change every month and the assistant must answer from the latest version. What fits best?", options: ["Fine-tuning every month", "RAG over the current policy documents", "A higher temperature", "A longer system prompt with old policies"], answer: 1,
+    { q: "Your company's policies change every month and the assistant must answer from the latest version. What fits best?", options: ["Fine-tuning the model again every month", "RAG over the current policy documents", "A higher temperature for all answers", "A longer system prompt with the old policies"], answer: 1,
       why: "RAG reads the current documents at question time; just update the documents, with no retraining." },
     { q: "Which approach should you usually try first?", options: ["Fine-tuning", "Training a model from scratch", "Prompt engineering", "Building an agent"], answer: 2,
       why: "Prompt engineering is the fastest and cheapest, and it's often enough on its own." },
@@ -2947,11 +2947,11 @@ if reply.tool_call and is_risky(reply.tool_call):
   });
 
   DS.quiz(document.querySelector("#risks .quizbox"), [
-    { q: "What is a <b>hallucination</b>?", options: ["When the AI refuses to answer", "A confident, fluent answer that is false or made up", "A slow response", "An image the AI generates"], answer: 1,
+    { q: "What is a <b>hallucination</b>?", options: ["A refusal to answer a question that seems unsafe", "A confident, fluent answer that is false or made up", "A slow answer caused by a very long prompt", "An unusual image that the AI makes by accident"], answer: 1,
       why: "LLMs produce likely-sounding text, which isn't always true. Verify important facts and sources." },
-    { q: "What is <b>prompt injection</b>?", options: ["Typing a very long prompt", "Hidden instructions in content the AI reads that try to take control of it", "A way to make prompts faster", "Adding examples to a prompt"], answer: 1,
+    { q: "What is <b>prompt injection</b>?", options: ["Typing such a long prompt that the model runs out of context window", "Hidden instructions in content the AI reads, meant to control it", "A way to make prompts faster by removing every extra word", "Adding many examples to a prompt so that the AI copies their style"], answer: 1,
       why: "Agents that read web pages, emails or files can be manipulated by instructions planted in that content." },
-    { q: "An AI agent is about to make a payment. What's the safest setup?", options: ["Let it pay automatically to save time", "Require a person to approve the payment first", "Raise the temperature", "Give it more tools"], answer: 1,
+    { q: "An AI agent is about to make a payment. What's the safest setup?", options: ["Let it pay automatically, so that no time is wasted", "Require a person to approve the payment first", "Lower the temperature, so that it never makes mistakes", "Give it more tools, so that it can check its own work"], answer: 1,
       why: "Actions that are hard to undo, like payments, should need human approval." },
   ]);
 })();
@@ -3097,24 +3097,24 @@ if reply.tool_call and is_risky(reply.tool_call):
     // Part A: foundations
     { q: "A model learns from photos that are each labelled \"cat\" or \"dog\". What kind of learning is this?", options: ["Supervised learning", "Unsupervised learning", "Reinforcement learning", "Prompt engineering"], answer: 0,
       why: "Learning from examples that come with the right answers (labels) is <b>supervised</b> learning." },
-    { q: "A model scores almost perfectly on its training data but badly on new data. What is this called?", options: ["Underfitting", "Overfitting", "Fine-tuning", "Hallucination"], answer: 1,
+    { q: "A model scores almost perfectly on its training data but badly on new data. What is this called?", options: ["Underfitting", "Overfitting", "Classification", "Hallucination"], answer: 1,
       why: "<b>Overfitting</b>: the model memorised the training data, noise included, instead of learning the general pattern." },
     { q: "How does a neural network learn from examples?", options: ["By adjusting its weights to reduce its error", "By storing every example word for word", "By following rules a programmer wrote", "By adding a new layer for each mistake"], answer: 0,
       why: "Training compares predictions with the right answers and nudges every <b>weight</b> to reduce the error." },
     // Part B: generative AI in practice
-    { q: "How does a large language model write its answer?", options: ["It looks the answer up in a database", "It predicts the next token, adds it, and repeats", "It copies a matching paragraph from the internet", "It writes the whole answer in one step"], answer: 1,
+    { q: "How does a large language model write its answer?", options: ["It looks the whole answer up in a database", "It predicts the next token, adds it, and repeats", "It copies the best matching paragraph from the internet", "It writes the whole answer in a single step"], answer: 1,
       why: "LLMs generate text one token at a time: predict the next token, add it, and predict again." },
-    { q: "What is <b>few-shot</b> prompting?", options: ["Giving the model a few examples of the input and output you want", "Asking a question several times", "Keeping the prompt very short", "Limiting the answer to a few words"], answer: 0,
+    { q: "What is <b>few-shot</b> prompting?", options: ["Giving the model a few example inputs with their outputs", "Asking the same question several times and comparing the answers", "Keeping the prompt very short, so the model answers more quickly", "Limiting the model's answer to a few words or lines"], answer: 0,
       why: "Examples in the prompt show the exact labels, style and format you expect." },
-    { q: "What is the main purpose of <b>RAG</b>?", options: ["To make the model smaller and faster", "To let the model answer using relevant information retrieved from your own or recent sources", "To retrain the model every day", "To generate images"], answer: 1,
+    { q: "What is the main purpose of <b>RAG</b>?", options: ["To make the model smaller and faster, so that it can run on any phone", "To let the model answer from your own or recent sources", "To retrain the model every day on the newest pages from the internet", "To let the model create images and sound as well as written answers"], answer: 1,
       why: "RAG retrieves relevant chunks from your documents and adds them to the prompt, so answers use knowledge the model wasn't trained on." },
-    { q: "What does an <b>embedding</b> represent?", options: ["The meaning of a text, as a list of numbers", "A compressed copy of a file", "The model's password", "The length of a document"], answer: 0,
+    { q: "What does an <b>embedding</b> represent?", options: ["The meaning of a text, as a list of numbers", "The contents of a file, in compressed form", "The secret password that unlocks a model", "The length of a document, counted in words"], answer: 0,
       why: "Embeddings turn text into vectors; texts with similar meanings get similar vectors, which makes meaning-based search possible." },
-    { q: "In an AI agent, what happens when the model makes a <b>tool call</b>?", options: ["The model runs the tool by itself", "The model asks for a tool with arguments; the harness runs it and returns the result", "The user must type the result", "The conversation ends"], answer: 1,
+    { q: "In an AI agent, what happens when the model makes a <b>tool call</b>?", options: ["The model runs the tool by itself, inside its own layers", "The harness runs the tool and returns the result", "The user must run the tool and type in the result", "The conversation ends, and a new agent has to be started"], answer: 1,
       why: "The model only requests the tool. The harness (the app around the model) executes it and sends the result back, and the agent loop continues." },
-    { q: "How do <b>MCP</b> and <b>Skills</b> work together?", options: ["They are two names for the same thing", "MCP gives the agent access to tools and data; Skills give it the know-how for a task", "Skills give access; MCP gives instructions", "Both are ways to fine-tune a model"], answer: 1,
+    { q: "How do <b>MCP</b> and <b>Skills</b> work together?", options: ["They are two names for one way to connect an agent to tools and data", "MCP gives access to tools and data; Skills give the know-how for a task", "Skills give access to tools and data; MCP gives the step-by-step instructions", "Both are ways to fine-tune a model, so that it needs no tools or prompts at all"], answer: 1,
       why: "MCP connects the agent to systems (access). Skills package instructions for doing a task well (know-how)." },
-    { q: "When is <b>fine-tuning</b> usually the best choice?", options: ["When the facts change every week", "When you need a consistent behaviour or style that good prompts can't reliably produce, and you have many examples", "As the very first thing to try", "When you want the model to search the web"], answer: 1,
+    { q: "When is <b>fine-tuning</b> usually the best choice?", options: ["When the facts change every week and answers must be up to date", "When good prompts can't give a consistent style and you have many examples", "At the very start, before you have tried writing any prompts", "When you want the model to search the web for recent news"], answer: 1,
       why: "Start with prompts, use RAG for changing knowledge, and fine-tune for consistent behaviour when you have plenty of good examples." },
     { q: "An AI assistant confidently cites a research paper that doesn't exist. What is this?", options: ["Bias", "A hallucination", "Prompt injection", "Overfitting"], answer: 1,
       why: "A <b>hallucination</b> is a fluent, confident answer that is false or made up. Always verify important facts and sources." },
